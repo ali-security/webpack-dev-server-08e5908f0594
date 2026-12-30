@@ -3460,12 +3460,40 @@ declare class Server {
    */
   private setHeaders;
   /**
+   * Is the hostname one `allowedHosts` names? Unlike `isHostAllowed`, not
+   * `client.webSocketURL.hostname`: that is a name a client connects to, which
+   * makes it a `Host` to answer, not an origin to trust.
+   * @private
+   * @param {string} value
+   * @returns {boolean}
+   */
+  private isHostListed;
+  /**
+   * @private
+   * @param {string} value
+   * @returns {boolean}
+   */
+  private isHostAllowed;
+  /**
    * @private
    * @param {{ [key: string]: string | undefined }} headers
    * @param {string} headerToCheck
    * @returns {boolean}
    */
   private checkHeader;
+  /**
+   * @private
+   * @param {{ [key: string]: string | undefined }} headers
+   * @returns {boolean}
+   */
+  private isSameOrigin;
+  /**
+   * Whether a page at the request's origin may connect to the web socket server.
+   * @private
+   * @param {{ [key: string]: string | undefined }} headers
+   * @returns {boolean}
+   */
+  private isOriginAllowed;
   /**
    * @param {ClientConnection[]} clients
    * @param {string} type
